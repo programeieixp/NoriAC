@@ -1,0 +1,22 @@
+name: NoriAC
+version: '${version}'
+main: cc.noriac.NoriAC
+api-version: '26.2'
+authors: [programeieixp]
+description: An independently developed, modular anti-cheat for Paper and Purpur.
+website: https://github.com/programeieixp/NoriAC
+commands:
+  noriac:
+    description: Main NoriAC command.
+    usage: /noriac <status|reload>
+    permission: noriac.command
+permissions:
+  noriac.command:
+    description: Allows use of the NoriAC command.
+    default: op
+  noriac.admin:
+    description: Allows administration of NoriAC.
+    default: op
+  noriac.alerts:
+    description: Allows receiving NoriAC alerts.
+    default: op
