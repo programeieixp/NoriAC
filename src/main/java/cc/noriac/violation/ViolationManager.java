@@ -24,12 +24,12 @@ public final class ViolationManager {
         double level = levels.merge(player.getUniqueId(), amount, Double::sum);
         if (plugin.getConfig().getBoolean("alerts.enabled", true)) {
             String prefix = ChatColor.translateAlternateColorCodes('&',
-                    plugin.getConfig().getString("alerts.prefix", "&8[&bNoriAC&8]"));
+                    plugin.getConfig().getString("alerts.prefix", "&8[&bNRAC&8]"));
             String message = prefix + ChatColor.RED + " " + player.getName()
                     + ChatColor.GRAY + " failed " + ChatColor.YELLOW + checkName
                     + ChatColor.GRAY + " (VL: " + ChatColor.WHITE + String.format(java.util.Locale.ROOT, "%.1f", level) + ")";
             for (Player viewer : Bukkit.getOnlinePlayers()) {
-                if (viewer.hasPermission("noriac.alerts")) viewer.sendMessage(message);
+                if (viewer.hasPermission("nrac.alerts")) viewer.sendMessage(message);
             }
         }
         return level;
