@@ -6,17 +6,17 @@ authors: [programeieixp]
 description: An independently developed, modular anti-cheat for Paper and Purpur.
 website: https://github.com/programeieixp/NoriAC
 commands:
-  noriac:
-    description: Main NoriAC command.
-    usage: /noriac <status|reload>
-    permission: noriac.command
+  nrac:
+    description: Main NRAC (Nori Anti-Cheat) command.
+    usage: /nrac <status|reload>
+    permission: nrac.command
 permissions:
-  noriac.command:
-    description: Allows use of the NoriAC command.
+  nrac.command:
+    description: Allows use of the NRAC command.
     default: op
-  noriac.admin:
-    description: Allows administration of NoriAC.
+  nrac.admin:
+    description: Allows administration of NRAC.
     default: op
-  noriac.alerts:
-    description: Allows receiving NoriAC alerts.
+  nrac.alerts:
+    description: Allows receiving NRAC alerts.
     default: op
