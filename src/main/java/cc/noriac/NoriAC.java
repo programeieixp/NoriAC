@@ -18,16 +18,16 @@ public final class NoriAC extends JavaPlugin {
         long decayInterval = Math.max(1L, getConfig().getLong("violations.decay-interval-seconds", 60L)) * 20L;
         getServer().getScheduler().runTaskTimer(this, violationManager::decay, decayInterval, decayInterval);
 
-        if (getCommand("noriac") != null) {
-            getCommand("noriac").setExecutor(this);
+        if (getCommand("nrac") != null) {
+            getCommand("nrac").setExecutor(this);
         }
-        getLogger().info("NoriAC " + getDescription().getVersion()
+        getLogger().info("NRAC " + getDescription().getVersion()
                 + " enabled. Core and violation tracking are ready; detection checks are not enabled yet.");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("NoriAC disabled.");
+        getLogger().info("NRAC disabled.");
     }
 
     public ViolationManager getViolationManager() {
@@ -42,14 +42,14 @@ public final class NoriAC extends JavaPlugin {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0 || args[0].equalsIgnoreCase("status")) {
-            sender.sendMessage(alertPrefix + ChatColor.GREEN + "NoriAC is running.");
+            sender.sendMessage(alertPrefix + ChatColor.GREEN + "NRAC is running.");
             sender.sendMessage(ChatColor.GRAY + "Version: " + ChatColor.WHITE + getDescription().getVersion());
             sender.sendMessage(ChatColor.GRAY + "Mode: " + ChatColor.YELLOW + "Core only — detection checks are not active");
             return true;
         }
 
         if (args[0].equalsIgnoreCase("reload")) {
-            if (!sender.hasPermission("noriac.admin")) {
+            if (!sender.hasPermission("nrac.admin")) {
                 sender.sendMessage(ChatColor.RED + "You do not have permission to do that.");
                 return true;
             }
@@ -59,7 +59,7 @@ public final class NoriAC extends JavaPlugin {
             return true;
         }
 
-        sender.sendMessage(ChatColor.YELLOW + "Usage: /noriac <status|reload>");
+        sender.sendMessage(ChatColor.YELLOW + "Usage: /nrac <status|reload>");
         return true;
     }
 }
