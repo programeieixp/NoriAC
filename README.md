@@ -1,4 +1,4 @@
-# NoriAC
+# NoriAC (NRAC — Nori Anti-Cheat)
 
 An independently developed, modular anti-cheat project for Paper and Purpur servers.
 
@@ -23,9 +23,9 @@ The plugin JAR is created in build/libs/.
 
 | Command | Description | Permission |
 | --- | --- | --- |
-| /noriac | Show plugin status | noriac.command |
-| /noriac status | Show plugin status | noriac.command |
-| /noriac reload | Reload configuration | noriac.admin |
+| /nrac | Show plugin status | nrac.command |
+| /nrac status | Show plugin status | nrac.command |
+| /nrac reload | Reload configuration | nrac.admin |
 
 ## Planned modules
 
