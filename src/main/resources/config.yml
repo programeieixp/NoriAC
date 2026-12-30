@@ -4,7 +4,7 @@ settings:
 
 alerts:
   enabled: true
-  prefix: '&8[&bNoriAC&8]'
+  prefix: '&8[&bNRAC&8]'
 
 violations:
   decay-enabled: true
