@@ -1,0 +1,23 @@
+settings:
+  debug: false
+  language: en_US
+
+alerts:
+  enabled: true
+  prefix: '&8[&bNoriAC&8]'
+
+violations:
+  decay-enabled: true
+  decay-interval-seconds: 60
+  decay-amount: 1.0
+
+checks:
+  # Detection modules remain disabled until implemented and validated.
+  movement:
+    enabled: false
+  combat:
+    enabled: false
+  player:
+    enabled: false
+  packet:
+    enabled: false
