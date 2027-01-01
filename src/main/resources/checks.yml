@@ -1,0 +1,8 @@
+opsec:
+  # Unsigned chat signatures are ignored on offline/cracked servers unless explicitly forced.
+  force-offline-chat-signature-check: false
+  checks:
+    unsigned-chat-sig: true
+    vanilla-brand-spoof: true
+    opsec-brand: true
+    pack-loaded-without-accept: true
