@@ -8,8 +8,12 @@ website: https://github.com/programeieixp/NoriAC
 commands:
   nrac:
     description: Main NRAC (Nori Anti-Cheat) command.
-    usage: /nrac <status|reload>
+    usage: /nrac <status|reload|sus>
     permission: nrac.command
+  sus:
+    description: Opens the NRAC OpSec review GUI.
+    usage: /sus
+    permission: nrac.sus
 permissions:
   nrac.command:
     description: Allows use of the NRAC command.
@@ -19,4 +23,7 @@ permissions:
     default: op
   nrac.alerts:
     description: Allows receiving NRAC alerts.
+    default: op
+  nrac.sus:
+    description: Allows viewing the NRAC OpSec review GUI.
     default: op
