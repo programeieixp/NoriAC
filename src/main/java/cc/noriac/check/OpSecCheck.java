@@ -23,6 +23,8 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.configuration.file.YamlConfiguration;
+import java.io.File;
 
 /**
  * Conservative OpSec side-channel signals. A flag is a review signal, not proof of cheating.
@@ -31,18 +33,20 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class OpSecCheck implements Listener {
     private static final String GUI_TITLE = ChatColor.DARK_RED + "NRAC Suspects";
     private final JavaPlugin plugin;
+    private final YamlConfiguration checks;
     private final Map<UUID, Set<String>> evidence = new LinkedHashMap<>();
     private final Map<UUID, Set<String>> channels = new LinkedHashMap<>();
     private final Set<UUID> acceptedPacks = new LinkedHashSet<>();
 
     public OpSecCheck(JavaPlugin plugin) {
         this.plugin = plugin;
+        this.checks = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "checks.yml"));
     }
 
     @EventHandler
     public void onChat(AsyncChatEvent event) {
         if (!enabled("unsigned-chat-sig")) return;
-        if (!Bukkit.getOnlineMode() && !plugin.getConfig().getBoolean(
+        if (!Bukkit.getOnlineMode() && !checks.getBoolean(
                 "opsec.force-offline-chat-signature-check", false)) return;
 
         boolean unsigned = event.signedMessage().signature() == null;
@@ -111,7 +115,7 @@ public final class OpSecCheck implements Listener {
     }
 
     private boolean enabled(String key) {
-        return plugin.getConfig().getBoolean("opsec.checks." + key, true);
+        return checks.getBoolean("opsec.checks." + key, true);
     }
 
     private boolean isVanillaBrand(String brand) {
@@ -150,9 +154,6 @@ public final class OpSecCheck implements Listener {
             }
             plugin.getLogger().warning(ChatColor.stripColor(message));
         }
-        Player online = Bukkit.getPlayer(id);
-        if (online != null) plugin.getServer().getPluginManager().callEvent(
-                new OpSecFlagEvent(online, vector));
     }
 
     public void openSuspects(Player viewer) {
