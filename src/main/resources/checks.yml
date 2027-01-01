@@ -6,3 +6,5 @@ opsec:
     vanilla-brand-spoof: true
     opsec-brand: true
     pack-loaded-without-accept: true
+    # Reports known mod-loader/client plugin channels; this is informational, not a cheat verdict.
+    mod-detection: true
