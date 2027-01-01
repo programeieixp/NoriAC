@@ -64,7 +64,13 @@ public final class OpSecCheck implements Listener {
         String channel = event.getChannel();
         channels.computeIfAbsent(player.getUniqueId(), ignored -> new LinkedHashSet<>()).add(channel);
 
-        String detectedMod = identifyMod(channel);\n        if (detectedMod != null && enabled("mod-detection")) {\n            detectedMods.computeIfAbsent(player.getUniqueId(), ignored -> new LinkedHashSet<>()).add(detectedMod);\n            flag(player, "mod-channel:" + detectedMod);\n        }\n\n        if (enabled("opsec-brand") && containsOpSec(channel)) {
+        String detectedMod = identifyMod(channel);
+        if (detectedMod != null && enabled("mod-detection")) {
+            detectedMods.computeIfAbsent(player.getUniqueId(), ignored -> new LinkedHashSet<>()).add(detectedMod);
+            flag(player, "mod-channel:" + detectedMod);
+        }
+
+        if (enabled("opsec-brand") && containsOpSec(channel)) {
             flag(player, "opsec-channel");
         }
         if (enabled("vanilla-brand-spoof") && isVanillaBrand(player.getClientBrandName())
@@ -112,14 +118,23 @@ public final class OpSecCheck implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         channels.remove(event.getPlayer().getUniqueId());
-        acceptedPacks.remove(event.getPlayer().getUniqueId());\n        detectedMods.remove(event.getPlayer().getUniqueId());
+        acceptedPacks.remove(event.getPlayer().getUniqueId());
+        detectedMods.remove(event.getPlayer().getUniqueId());
     }
 
     private boolean enabled(String key) {
         return checks.getBoolean("opsec.checks." + key, true);
     }
 
-    private String identifyMod(String channel) {\n        if (channel == null) return null;\n        String value = channel.toLowerCase(java.util.Locale.ROOT);\n        String[] signatures = {"fabric:", "forge:", "fml:", "neoforge:", "lunarclient:", "badlion:", "labymod:", "feather:", "meteor:", "wurst:"};\n        for (String signature : signatures) if (value.startsWith(signature)) return signature.substring(0, signature.length() - 1);\n        return null;\n    }\n\n    private boolean isVanillaBrand(String brand) {
+    private String identifyMod(String channel) {
+        if (channel == null) return null;
+        String value = channel.toLowerCase(java.util.Locale.ROOT);
+        String[] signatures = {"fabric:", "forge:", "fml:", "neoforge:", "lunarclient:", "badlion:", "labymod:", "feather:", "meteor:", "wurst:"};
+        for (String signature : signatures) if (value.startsWith(signature)) return signature.substring(0, signature.length() - 1);
+        return null;
+    }
+
+    private boolean isVanillaBrand(String brand) {
         return brand != null && brand.trim().equalsIgnoreCase("vanilla");
     }
 
@@ -171,7 +186,12 @@ public final class OpSecCheck implements Listener {
             List<String> lore = new ArrayList<>();
             lore.add(ChatColor.GRAY + "Signals:");
             for (String signal : entry.getValue()) lore.add(ChatColor.YELLOW + "• " + signal);
-            Set<String> mods = detectedMods.getOrDefault(entry.getKey(), Set.of());\n            if (!mods.isEmpty()) {\n                lore.add(ChatColor.AQUA + "Detected mod channels:");\n                for (String mod : mods) lore.add(ChatColor.BLUE + "• " + mod);\n            }\n            lore.add(ChatColor.DARK_GRAY + "Modded does not mean cheating; review manually.");
+            Set<String> mods = detectedMods.getOrDefault(entry.getKey(), Set.of());
+            if (!mods.isEmpty()) {
+                lore.add(ChatColor.AQUA + "Detected mod channels:");
+                for (String mod : mods) lore.add(ChatColor.BLUE + "• " + mod);
+            }
+            lore.add(ChatColor.DARK_GRAY + "Modded does not mean cheating; review manually.");
             meta.setLore(lore);
             item.setItemMeta(meta);
             inventory.setItem(slot++, item);
